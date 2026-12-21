@@ -23,11 +23,27 @@ globalThis.FPF = globalThis.FPF || {};
 
   const toKB = (n, unit) => +n * (unit === 'mb' ? 1024 : 1);
 
+  // Takes out what a page says about photos the user already chose: "me.jpg, 498 KB, 1500 x 2000 px".
+  function without(text, files) {
+    for (const f of files) {
+      text = text.replace(/(\d[\d,]*(?:\.(\d+))?)\s*(kb|kib|mb|mib|bytes)\b/gi, (all, n, dec, unit) => {
+        const v = +n.replace(/,/g, ''), u = unit[0].toLowerCase(), places = (dec || '').length;
+        if (u === 'b') return v === f.size ? ' ' : all;
+        if (u === 'k' ? !places && v % 5 === 0 : +(v * 2).toFixed(6) % 1 === 0) return all;      // 50 KB or 1.5 MB is more likely the rule
+        return [1024, 1000].some(k => (f.size / (u === 'k' ? k : k * k)).toFixed(places) === v.toFixed(places)) ? ' ' : all;
+      });
+      if (f.w) text = text.replace(new RegExp(`(?<![\\d.])${f.w}\\s*(?:px|pixels?)?\\s*[x×✕*]\\s*${f.h}(?!\\.?\\d)(?:\\s*(?:px|pixels?))?|(?<![\\d.])(?:${f.w}|${f.h})\\s*(?:px|pixels?)`, 'gi'), ' ');
+    }
+    return text;
+  }
+
   function readKB(t) {
-    const range = t.match(/(\d+(?:\.\d+)?)\s*(kb|mb)?\s*(?:to|-|and|&|से)\s*(?:max\w*\s*)?(\d+(?:\.\d+)?)\s*(kb|mb)\b/);
+    const RANGE = /(\d+(?:\.\d+)?)\s*(kb|mb)?\s*(?:to|-|and|&|से)\s*(?:max\w*\s*)?(\d+(?:\.\d+)?)\s*(kb|mb)\b/, range = t.match(RANGE);
+    // A page that lists the limits of many forms is not telling us which one to use.
+    if (new Set([...t.matchAll(new RegExp(RANGE, 'g'))].map(m => `${toKB(m[1], m[2] || m[4])}-${toKB(m[3], m[4])}`)).size > 2) return {};
     if (range) {
       const min = toKB(range[1], range[2] || range[4]), max = toKB(range[3], range[4]);
-      if (max > min) return { min, max };
+      if (max > min && max >= 3) return { min, max };
     }
     const out = {}, plain = [];
     for (const m of t.matchAll(/(\d+(?:\.\d+)?)\s*(kb|mb)\b/g)) {
@@ -40,9 +56,11 @@ globalThis.FPF = globalThis.FPF || {};
           /^\s*(से कम|तक|से (अधिक|ज्यादा|ज़्यादा) (नहीं|न )|or less|max\w*\b(?!\W*\d))/.test(after)) out.max = Math.min(out.max || Infinity, kb);
       else if (/\b(min\w*|at ?least|more than|greater than|above|larger than)\b|>|न्यूनतम|कम से कम/.test(before) ||
           /^\s*(से (अधिक|ज्यादा|ज़्यादा)|or more|min\w*\b(?!\W*\d))/.test(after)) out.min = Math.max(out.min || 0, kb);
-      else plain.push(kb);
+      // A form asks for 50 KB, not 48.7 KB. A loose number like that is the size of some photo, not a limit.
+      else if (m[2] === 'mb' ? +(m[1] * 2).toFixed(6) % 1 === 0 || !/\.\d\d/.test(m[1]) : m[1] % .5 === 0) plain.push(kb);
     }
     if (out.max == null && plain.length) out.max = plain[0];
+    if (out.max < 3) delete out.max;      // "1 KB = 1000 bytes" is an explanation, not a limit
     return out;
   }
 
@@ -82,6 +100,13 @@ globalThis.FPF = globalThis.FPF || {};
   }
 
   const kindOf = text => SIGN.test(text) ? 'sign' : PHOTO.test(text) ? 'photo' : null;
+  const both = text => SIGN.test(text) && PHOTO.test(text);
+  // True when a text gives photos and signatures sizes of their own.
+  function eitherOne(text) {
+    if (!both(text)) return false;
+    const [a, b] = [readFor(text, 'photo'), readFor(text, 'sign')];
+    return has(a) && has(b) && JSON.stringify(a) !== JSON.stringify(b);
+  }
   const has = r => !!r && (r.max != null || r.min != null || r.w != null);
 
   // Where one block describes several uploads, keep only the lines about this one.
@@ -98,5 +123,5 @@ globalThis.FPF = globalThis.FPF || {};
     return read(kept.join('\n'));
   }
 
-  Object.assign(FPF, { read, readFor, kindOf, hasRule: has });
+  Object.assign(FPF, { read, readFor, kindOf, hasRule: has, without, both, eitherOne });
 })();
