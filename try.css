@@ -1,0 +1,21 @@
+main.try{max-width:860px}
+#ext{padding:12px 16px;border-radius:10px;background:#eef1f6;font-weight:600;max-width:none}
+#ext.on{background:#e3f4ea;color:#12603a}#ext.off{background:#fff3d6;color:#5a3d00}
+.guide{padding-left:24px;margin:20px 0 28px}.guide li{padding:3px 0}
+.box,.field{margin:0 0 14px;padding:20px;border:1px solid #c6d0df;border-radius:12px}
+.box{display:flex;gap:24px;align-items:center;justify-content:space-between}
+.words{flex:1;min-width:0}
+.try label{display:block;font-size:18px;font-weight:650}.box p,.field p{margin:4px 0 10px;font-size:16px}
+.pick{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.try input[type=file]{max-width:100%;font:inherit;font-size:14px}
+.try button{padding:7px 13px;border:1px solid var(--k);border-radius:8px;background:#fff;color:var(--k);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.try .send{padding:12px 24px;background:var(--b);border-color:var(--b);color:#fff;font-size:17px}
+.try :is(button,input,textarea):focus-visible{outline:3px solid #7fb0f5;outline-offset:2px}
+.good{color:#12603a;font-weight:600}.bad,.error{color:#982116;font-weight:600}
+.slot{flex:none;display:grid;place-items:center;width:150px;height:100px;border:1px dashed #9fb0cc;border-radius:6px;background:#f6f8fb;color:#5b6780;font-size:14px;overflow:hidden}.slot.tall{height:150px}
+.slot canvas{max-width:100%;max-height:100%}#notice{display:block;width:300px;max-width:100%;height:auto;margin:6px 0 12px}
+#result{margin-top:14px;font-weight:600}
+#log{margin:0;padding-left:22px;font-size:16px}#log li{overflow-wrap:anywhere}#log .none{list-style:none;margin-left:-22px;color:#5b6780}
+textarea{display:block;width:100%;min-height:70px;margin:8px 0;padding:10px;border:1px solid #9fb0cc;border-radius:8px;font:inherit;font-size:16px}
+.got{display:flex;gap:14px;align-items:center;margin-top:12px;font-size:15px}.got canvas{flex:none;border:1px solid #c6d0df}.got div{min-width:0;overflow-wrap:anywhere}
+@media(max-width:620px){.box{flex-direction:column;align-items:flex-start}}

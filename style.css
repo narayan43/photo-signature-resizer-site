@@ -15,6 +15,7 @@ p{margin:0 0 16px;max-width:66ch}
 .hero p{font-size:22px;line-height:1.45;max-width:46ch}
 .cta,.hero .soon{display:inline-block;background:#fff;color:var(--b);font-size:18px;font-weight:700;padding:14px 24px;border-radius:12px;text-decoration:none;margin:0}
 .hero .soon{background:none;color:#fff;border:2px solid #fff}
+.go{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .film{margin-top:-110px}
 video{display:block;width:100%;aspect-ratio:16/9;border-radius:18px;background:var(--k);box-shadow:0 18px 50px #03183d55}
 section.wrap{padding-top:72px}

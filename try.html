@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Try it: practice form | Photo &amp; Signature Resizer</title>
+<meta name="description" content="A practice form to test the Photo &amp; Signature Resizer extension. Nothing you choose is sent anywhere.">
+<meta property="og:title" content="Try it: practice form | Photo &amp; Signature Resizer">
+<meta property="og:description" content="A practice form to test the Photo &amp; Signature Resizer extension. Nothing you choose is sent anywhere.">
+<meta property="og:image" content="https://narayan43.github.io/photo-signature-resizer-site/assets/how-to.jpg">
+<link rel="icon" href="assets/icon.png">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="try.css">
+</head>
+<body>
+<header><div class="wrap"><a class="logo" href="index.html"><img src="assets/icon.png" width="38" height="38" alt="">Photo &amp; Signature Resizer</a><a href="try.html">Try it</a><a href="help.html">Help</a><a href="privacy.html">Privacy</a></div></header>
+<main class="wrap text try">
+<h1>Try it on a practice form</h1>
+<p>This is not a real form. Nothing you choose here leaves your computer.</p>
+<p id="ext" role="status">Looking for the extension…</p>
+<ol class="guide"><li>Click “Use a sample photo”, or choose your own. The form refuses it.</li><li>The side panel opens. If it does not, click the blue “Resize image” button.</li><li>Click “Use resized image”. The form accepts it.</li></ol>
+<form id="form" novalidate>
+<section class="box"><div class="words"><label for="photo">Applicant photo</label><p>JPG, 3.5 cm x 4.5 cm, 20 KB to 50 KB</p><div class="pick"><input type="file" id="photo" name="photo" accept="image/*"><button type="button" data-sample="photo">Use a sample photo</button></div><p class="state" data-for="photo" role="status"></p></div><div class="slot tall" data-slot="photo">Photo</div></section>
+<section class="box"><div class="words"><label for="signature">हस्ताक्षर (Signature)</label><p>140 x 60 पिक्सेल, 10 केबी से 20 केबी</p><div class="pick"><input type="file" id="signature" name="signature" accept="image/*"><button type="button" data-sample="signature">Use a sample signature</button></div><p class="state" data-for="signature" role="status"></p></div><div class="slot" data-slot="signature">Signature</div></section>
+<section class="box"><div class="words"><label for="idcard">ID card photo</label><canvas id="notice" width="600" height="120" role="img" aria-label="Notice: width 300, height 200 pixels, 10 to 40 KB"></canvas><div class="pick"><input type="file" id="idcard" name="idcard" accept="image/*"><button type="button" data-sample="idcard">Use a sample card</button></div><p class="state" data-for="idcard" role="status"></p></div><div class="slot" data-slot="idcard">ID card</div></section>
+<button class="send" type="submit">Check my form</button><p id="result" role="status"></p>
+</form>
+<h2>What this website received</h2><ol id="log"><li class="none">Nothing yet</li></ol>
+<h2>Show the other tools</h2><p>Click the extension’s icon in the toolbar, then open Resize, Crop or Compress. The ⋮ menu has Rotate, Convert, Name &amp; date, Watermark and Blur.</p>
+<p><a href="tests.html">Open more tests</a></p>
+<script src="ext.js"></script><script src="try.js"></script>
+</main>
+<footer><div class="wrap"><nav><a href="index.html">Home</a><a href="try.html">Try it</a><a href="tests.html">More tests</a><a href="help.html">Help</a><a href="privacy.html">Privacy policy</a></nav>
+<p>This is an independent tool. It is not connected to any exam board, government office or website. Always check your photo against the official instructions.</p></div></footer>
+</body>
+</html>

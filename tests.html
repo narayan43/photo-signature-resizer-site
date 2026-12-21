@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>More tests | Photo &amp; Signature Resizer</title>
+<meta name="description" content="Upload boxes that test the Photo &amp; Signature Resizer extension with different size rules and errors. Nothing is sent anywhere.">
+<meta property="og:title" content="More tests | Photo &amp; Signature Resizer">
+<meta property="og:description" content="Upload boxes that test the Photo &amp; Signature Resizer extension with different size rules and errors. Nothing is sent anywhere.">
+<meta property="og:image" content="https://narayan43.github.io/photo-signature-resizer-site/assets/how-to.jpg">
+<link rel="icon" href="assets/icon.png">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="try.css">
+</head>
+<body>
+<header><div class="wrap"><a class="logo" href="index.html"><img src="assets/icon.png" width="38" height="38" alt="">Photo &amp; Signature Resizer</a><a href="try.html">Try it</a><a href="help.html">Help</a><a href="privacy.html">Privacy</a></div></header>
+<main class="wrap text try">
+<h1>More tests</h1>
+<p>Each box checks one thing the extension does. In box 4 you can paste the rule from a real form. Nothing you choose here leaves your computer.</p>
+<p id="ext" role="status">Looking for the extension…</p>
+<p id="score" role="status"></p>
+<h2>Reading the rule from the page</h2>
+<div class="field"><label for="photo">1. Applicant photograph</label><input type="file" id="photo" name="photo" accept="image/*"><p>JPG, 20 KB to 50 KB, 3.5 cm x 4.5 cm</p></div>
+<div class="field"><label for="sign">2. हस्ताक्षर (Signature)</label><input type="file" id="sign" name="sign" accept="image/*"><p>साइज 10 केबी से 20 केबी, 140 x 60 पिक्सेल</p></div>
+<div class="field"><label for="passport">3. Passport photo</label><input type="file" id="passport" name="passport" accept="image/*"><p>35 mm x 45 mm, less than 100 KB</p></div>
+<div class="field"><label for="ownText">4. Paste a rule from any real form</label><textarea id="ownText">Photo: 200 x 230 pixels, 20 KB to 50 KB</textarea><p id="ownRule"></p><p><input type="file" id="own" name="own" accept="image/*" aria-label="Upload for your own rule"></p></div>
+<h2>Opening after an error</h2>
+<div class="field"><label for="idphoto">5. ID photo: error on the page</label><input type="file" id="idphoto" name="idphoto" accept="image/*"></div>
+<div class="field"><label for="alertphoto">6. Photo: error in a pop-up</label><input type="file" id="alertphoto" name="alertphoto" accept="image/*"></div>
+<div class="field"><label for="reloadphoto">7. Photo: error after the page reloads</label><input type="file" id="reloadphoto" name="reloadphoto" accept="image/*"><br><button type="button" id="submit">Submit</button></div>
+<h2>Staying out of the way</h2>
+<div class="field"><label for="other">8. Any other file</label><input type="file" id="other" name="other"><p>The panel stays closed here.</p></div>
+<h2>Checking what was saved</h2>
+<div class="field"><label for="saved">9. Compare a saved file</label><input type="file" id="saved" name="saved"><p>First get any box above accepted, with <b>More options</b> → <b>Also save to Downloads</b> ticked. Then choose that saved file here. The side panel is not used for this box.</p></div>
+
+<p><a href="try.html">Back to the practice form</a></p>
+<script src="ext.js"></script><script src="rules.js"></script><script src="fit.js"></script><script src="tests.js"></script>
+</main>
+<footer><div class="wrap"><nav><a href="index.html">Home</a><a href="try.html">Try it</a><a href="tests.html">More tests</a><a href="help.html">Help</a><a href="privacy.html">Privacy policy</a></nav>
+<p>This is an independent tool. It is not connected to any exam board, government office or website. Always check your photo against the official instructions.</p></div></footer>
+</body>
+</html>
