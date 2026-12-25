@@ -37,3 +37,8 @@ footer{padding:48px 0;font-size:16px}
 main.text+footer{margin-top:40px}
 footer nav{display:flex;gap:22px;margin-bottom:14px;flex-wrap:wrap}
 @media (max-width:600px){.hero{padding:28px 0 120px}.film{margin-top:-92px}}
+.langs{display:flex;gap:10px;justify-content:center;margin:18px 0 0}
+.langs button{font:inherit;font-weight:700;font-size:17px;padding:10px 24px;border-radius:12px;border:2px solid var(--b);background:#fff;color:var(--b);cursor:pointer}
+.langs button[aria-pressed=true]{background:var(--b);color:#fff}
+.langs button:focus-visible{outline:3px solid var(--k);outline-offset:3px}
+.howto{display:block;width:100%;border-radius:16px}

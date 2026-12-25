@@ -7,7 +7,7 @@
 <meta name="description" content="Resize a photo and signature to the KB, cm or pixel size your online form asks for. Reads English and Hindi rules. Your photos stay on your computer.">
 <meta property="og:title" content="Photo and Signature Resizer in KB for online forms | Chrome extension">
 <meta property="og:description" content="Resize a photo and signature to the KB, cm or pixel size your online form asks for. Reads English and Hindi rules. Your photos stay on your computer.">
-<meta property="og:image" content="https://narayan43.github.io/photo-signature-resizer-site/assets/how-to.jpg">
+<meta property="og:image" content="https://narayan43.github.io/photo-signature-resizer-site/assets/product-en.jpg">
 <link rel="icon" href="assets/icon.png">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -17,7 +17,8 @@
 <div class="hero"><div class="wrap"><h1>Resize your photo and signature for online forms</h1>
 <p>This Chrome extension reads the size your form asks for, resizes the photo to match, and puts it in the form when you click.</p>
 <div class="go"><p class="soon">Coming soon to the Chrome Web Store</p><a class="cta" href="try.html">Open the practice form</a></div></div></div>
-<div class="wrap film"><video controls preload="metadata" poster="assets/how-to.jpg" aria-label="How to resize a photo and signature for an online form. 35 seconds, music only, explained with text on screen."><source src="assets/how-to.mp4" type="video/mp4"></video></div>
+<div class="wrap film"><video id="film" controls playsinline preload="metadata" poster="assets/product-en.jpg" aria-label="Product video in English: how to add and use Photo and Signature Resizer"><source src="assets/product-en.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="assets/product-en.vtt"></video>
+<div class="langs" role="group" aria-label="Video language"><button type="button" data-lang="en" aria-pressed="true">English</button><button type="button" data-lang="hi" aria-pressed="false" lang="hi">हिंदी</button></div></div>
 <section class="wrap"><h2>How it works</h2><ul class="steps">
 <li><img src="assets/step-1.png" width="1280" height="800" loading="lazy" alt="Screenshot: Choose your photo as usual"><h3>Choose your photo as usual</h3><p>If the photo does not fit the rule, the side panel opens with a resized copy.</p></li>
 <li><img src="assets/step-2.png" width="1280" height="800" loading="lazy" alt="Screenshot: Resize it, then save it or use it"><h3>Resize it, then save it or use it</h3><p>Slide to change the size if needed and click “Resize photo”. Then save the photo to any folder, or put it straight in the form. You can also keep your original.</p></li>
@@ -25,11 +26,13 @@
 <li><img src="assets/step-4.png" width="1280" height="800" loading="lazy" alt="Screenshot: Compress to a KB limit"><h3>Compress to a KB limit</h3><p>No form open? Type a limit such as 20, 50 or 100 KB and save the photo.</p></li>
 <li><img src="assets/step-5.png" width="1280" height="800" loading="lazy" alt="Screenshot: Crop, add name and date"><h3>Crop, add name and date</h3><p>You can also rotate, convert, blur and add a watermark.</p></li>
 </ul></section>
+<section class="wrap" id="how-to"><h2>See it on a practice form</h2><video class="howto" controls preload="none" poster="assets/how-to.jpg" aria-label="How to resize a photo and signature for an online form. 35 seconds, music only, explained with text on screen."><source src="assets/how-to.mp4" type="video/mp4"></video></section>
 <div class="facts"><div class="wrap"><ul>
 <li><h3>Photos stay on your computer</h3><p>Nothing is sent to us. There is no account, advert or tracking.</p></li>
 <li><h3>Sizes the way forms write them</h3><p>KB, MB, pixels, cm, mm, inches and DPI.</p></li>
 <li><h3 lang="hi">हिंदी में भी</h3><p lang="hi">फोटो का साइज कम करें और हस्ताक्षर को फॉर्म के हिसाब से सही KB में बनाएं।</p></li>
 </ul></div></div>
+<script src="film.js"></script>
 </main>
 <footer><div class="wrap"><nav><a href="index.html">Home</a><a href="try.html">Try it</a><a href="tests.html">More tests</a><a href="help.html">Help</a><a href="privacy.html">Privacy policy</a></nav>
 <p>This is an independent tool. It is not connected to any exam board, government office or website. Always check your photo against the official instructions.</p></div></footer>
